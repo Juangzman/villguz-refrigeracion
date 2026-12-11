@@ -70,7 +70,14 @@ en unos **3 meses**.
 ## Preguntas abiertas
 
 1. Firebase: confirmación de Juan.
-2. Cuenta de Play Console como organización (D-U-N-S en trámite) o personal.
+
+## Decisión: cuenta de Google Play (11/12/2026)
+
+- **Cuenta personal** de Play Console, sin D-U-N-S (el nombre legal en ARCA no coincide con
+  el nombre de fantasía VILLGUZ). Uso interno, 10 a 15 personas.
+- La app se reparte por el canal de **prueba interna** (hasta 100 personas). No hace falta
+  publicarla abierta ni la prueba de 12 personas por 14 días.
+- Si la empresa crece: cuenta de organización con D-U-N-S y se transfiere la app a esa cuenta.
 
 ## Sistema actual mientras tanto
 
