@@ -42,10 +42,17 @@ para seguir el trabajo hecho en el chat de Claude. Mantenelo al día cuando camb
   Workspace de la empresa, a través de **Apps Script** (web apps `script.google.com/macros/s/…/exec`).
   Hay tres: el formulario público de turnos (`TURNOS_URL` en `index.html`, guarda en la planilla y
   abre WhatsApp), el panel (`CLOUD` y `TURNOS_CLOUD` en `panel/`) y el gestor de turnos (`CLOUD` en `turnos/`).
-- **El código de Apps Script no está en este repo**: vive en el editor de Apps Script de Google.
-  Si un cambio necesita tocar el backend, escribí el código `.gs` completo y explicale a Juan paso a
-  paso cómo pegarlo y cómo hacer "Implementar → Gestionar implementaciones → Nueva versión" para que
-  la URL no cambie.
+- **Copia del código de Apps Script en `apps-script/`** (`turnos.gs`, `panel.gs`, `formulario-web.gs`).
+  Lo que corre de verdad es lo que está pegado en el editor de Apps Script de Google: esta copia es la
+  referencia. `turnos.gs` y `panel.gs` son la versión "Etapa 1" (21/10/2026); `formulario-web.gs` es de
+  octubre y conviene confirmarlo contra el editor antes de tocarlo. No tienen contraseñas: la clave se
+  guarda en las Propiedades del script como hash.
+- Si un cambio necesita tocar el backend, actualizá el `.gs` de `apps-script/`, y explicale a Juan paso a
+  paso cómo pegarlo y cómo hacer "Implementar → Gestionar implementaciones → Editar → Nueva versión" para
+  que la URL no cambie.
+- Etapa 1 (ya instalada): guardado seguro (`_datos_nuevo` → `_datos`, copia en `_datos_prev`), hoja
+  `_errores`, respaldo diario en Drive (carpeta "Respaldos VILLGUZ/<sistema>", 35 días + el día 1 de cada
+  mes por 400 días), chequeo cada hora con mail al dueño, y `instalar()` que crea los disparadores.
 - La contraseña de cada página interna se valida en Apps Script. Nunca la escribas en el código.
 - Cada página también guarda copia local en `localStorage` (claves `villguz_panel…`, `villguz_turnos_v3`,
   cola offline `villguz_turnos_q3`). Si cambiás la forma de los datos, **migrá** los datos viejos;
@@ -132,7 +139,45 @@ para seguir el trabajo hecho en el chat de Claude. Mantenelo al día cuando camb
 - En capturas de pantalla de los sistemas internos, usar datos de ejemplo, no clientes reales.
 - Contraseñas y tokens los crea y los pega Juan; no los inventes ni los guardes en archivos.
 
+## Estado actual (diciembre 2026)
+
+Lo último que se hizo, por si hay que seguir o corregir algo:
+
+- **Turnos**
+  - Orden TS obligatoria al cargar (salvo trabajos solo flete).
+  - Botón "El cliente canceló" con motivo; el turno queda en el historial del cliente y se puede reactivar.
+  - Localidades: `LOC_TUC` tiene ~37 localidades a unos 30 km de la capital, con migración para los
+    datos viejos (`cfg.locTuc`).
+  - WhatsApp: valida el número y, si hay dos, pregunta a cuál mandar.
+  - Mensajes de confirmación distintos para S/G, garantía (pide factura), garantía de taller y
+    aceptado (sin factura), y flete. Horario 9 a 17.
+  - Fletes: confirmación como los turnos, cambiar retiro/entrega, cobro editable, vista por día.
+  - Renombrar un técnico en Ajustes cambia todos sus turnos. Gabi ahora es "Gabriel Tula".
+- **Panel**
+  - "Traer de Turnos" pasa los trabajos terminados de la semana (sábado a viernes) sin precio.
+    Muestra un resumen por técnico y cuáles no están terminados o no tienen informe. Recuerda qué
+    nombre de Turnos va con qué persona (`cfg.turMap`).
+  - Botón para borrar de una vez las órdenes sin revisar que se están viendo.
+  - "Unir con" para juntar dos personas que son la misma.
+
+### Pendiente
+
+- **Etapa 2: usuarios y permisos.** Usuario maestro (Juan) y administrativas con permisos distintos,
+  registro de cambios, página de prueba, versionado en el servidor. Falta que Juan responda:
+  1. ¿Inés, Griselda y Melina son todas administrativas, o alguna es maestra?
+  2. ¿Quién más ve el Panel?
+  3. ¿Usuario para técnicos ahora o más adelante?
+  4. ¿Detectar la localidad sola con Google Maps?
+- **Plantillas de fuente perdidas:** antes había un `build_turnos.py` que armaba `turnos/index.html`.
+  Ya no existe: se edita directamente `turnos/index.html` y `panel/index.html`.
+
 ## Cómo revisar un cambio antes de publicar
+
+- **Prueba automática:** `python .claude/pruebas/prueba-rapida.py`. Simula Apps Script, entra a Turnos
+  y al Panel, recorre todas las vistas en 390 y 1440 px y avisa si hay errores de JavaScript. Las
+  capturas quedan en `.claude/pruebas/capturas/`, que no se sube.
+- Ojo con las variables nuevas dentro de funciones largas: un `var` con el mismo nombre que una
+  función global la tapa en todo ese bloque. Ya pasó una vez con `dd`, y "Llegó repuesto" dejó de andar.
 
 - Abrir la página localmente (`python3 -m http.server`) y revisarla en **celular (390 px) y escritorio
   (1440 px)**, en **modo claro y oscuro**.
