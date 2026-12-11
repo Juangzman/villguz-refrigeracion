@@ -51,14 +51,26 @@ Partes:
 Total estimado: **6 a 9 meses** hasta reemplazar TS. Turnos y técnicos pueden estar en uso
 en unos **3 meses**.
 
-## Preguntas abiertas para Juan
+## Respuestas de Juan (11/12/2026)
 
-1. Usuarios: ¿Inés, Griselda y Melina son administrativas o alguna es maestra? ¿Quién más ve la liquidación?
-2. ¿Qué celulares tienen los técnicos? (modelo o versión de Android: decide si pueden usar la app).
-3. ¿TS hace facturación electrónica (ARCA)? Si sí, ¿la nueva tiene que facturar o se sigue facturando aparte?
-4. ¿Se puede exportar de TS clientes, equipos e historial (Excel o base de datos)?
-5. Firebase o Supabase (ver arriba).
-6. ¿Cuenta de Play Console como organización (necesita D-U-N-S) o personal?
+- **Usuarios:** Juan es el único que ve todo (maestro). Melina tiene acceso a Liquidación
+  (la hace cuando Juan no puede o por orden de él). Inés y Griselda: administrativas.
+- **Técnicos:** celulares Android básicos pero actualizados, y también tablets.
+  **Obligatorio: todo tiene que adaptarse bien a cualquier tamaño de pantalla**
+  (celular chico, tablet vertical y horizontal, PC).
+- **Facturación (ARCA):** no se factura desde el sistema por ahora, pero el diseño deja lugar
+  para agregarla más adelante.
+- **TS:** los clientes ya se exportaron a Turnos. El historial y los presupuestos no se pueden
+  exportar. Juan va a dar acceso a su PC para recorrer TS pestaña por pestaña y copiar su
+  funcionamiento (no sus datos): hacerlo en una sesión aparte, con un cliente de prueba abierto,
+  y sin guardar capturas con datos de clientes.
+- **Base de datos:** Juan averigua Firebase. Prefiere pagar todo en Google.
+- **Proyecto nuevo:** sí, siempre que no afecte en nada al sistema actual.
+
+## Preguntas abiertas
+
+1. Firebase: confirmación de Juan.
+2. Cuenta de Play Console como organización (D-U-N-S en trámite) o personal.
 
 ## Sistema actual mientras tanto
 
