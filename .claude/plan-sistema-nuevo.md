@@ -1,5 +1,7 @@
 # Plan · Sistema propio VILLGUZ (web + app Android + PC)
 
+> **Se mudó:** la versión al día de este plan está en el repositorio privado `Juangzman/villguz-sistema`, en `docs/plan.md`.
+
 Borrador del 11/12/2026, armado con Juan. Se trabaja **en paralelo**: el sistema actual
 (web, `turnos/`, `panel/`) y el sistema TS siguen funcionando igual hasta que cada parte
 nueva esté probada.
